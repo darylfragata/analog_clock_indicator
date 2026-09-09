@@ -1,8 +1,12 @@
 # Analog Clock Indicator
 
-A lightweight GNOME Shell extension that adds a small clock icon to the
-top status bar, separate from your normal digital clock. Click it to pop
-open a live analog clock face.
+A lightweight GNOME Shell extension that shows a live analog clock face.
+By default it adds a small clock icon of its own to the top status bar,
+separate from your normal digital clock — click it to pop open the
+analog face. It can also be embedded as an extra column inside GNOME's
+built-in date & time popup (the one you get by clicking the clock in the
+middle of the top bar), and each placement can be turned on or off
+independently from the extension's preferences.
 
 Two clock face styles are available, switchable from the extension's
 preferences:
@@ -81,11 +85,21 @@ journalctl --user -b 0 -o cat /usr/bin/gnome-shell | grep -i analog-clock-indica
 
 </details>
 
-## Choosing a clock face
+## Choosing a clock face and placement
 
 In the **Extensions** app, click the settings (gear) icon next to
-Analog Clock Indicator and pick **Ticks** or **Numbers** from the Style
-dropdown. The change applies immediately — no restart needed.
+Analog Clock Indicator. From there you can:
+
+- Pick **Ticks** or **Numbers** from the Style dropdown.
+- Toggle **Show separate panel indicator** — the clock's own icon in the
+  top status bar (on by default).
+- Toggle **Show inside the date & time menu** — embeds the clock as an
+  extra column in GNOME's built-in date/time popup, next to the calendar
+  and world clocks (off by default; the extension doesn't touch that
+  built-in popup unless you turn this on).
+
+Both placements can be on, off, or either one alone. All changes apply
+immediately — no restart needed.
 
 <details>
 <summary>Prefer the command line?</summary>

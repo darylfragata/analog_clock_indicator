@@ -11,5 +11,15 @@
       <summary>Clock face style</summary>
       <description>Whether the popup clock face shows plain hour ticks or numbered hours (1-12).</description>
     </key>
+    <key name="show-panel-indicator" type="b">
+      <default>true</default>
+      <summary>Show separate panel indicator</summary>
+      <description>Whether to show the standalone analog clock icon in the top status bar.</description>
+    </key>
+    <key name="embed-in-date-menu" type="b">
+      <default>false</default>
+      <summary>Show inside the date &amp; time menu</summary>
+      <description>Whether to add the analog clock as an extra column inside GNOME's built-in date and time popup.</description>
+    </key>
   </schema>
 </schemalist>
