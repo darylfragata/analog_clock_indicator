@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="analog-clock-indicator">
+  <enum id="org.gnome.shell.extensions.analog-clock-indicator.clock-style">
+    <value nick="ticks" value="0"/>
+    <value nick="numbers" value="1"/>
+  </enum>
+
+  <schema id="org.gnome.shell.extensions.analog-clock-indicator" path="/org/gnome/shell/extensions/analog-clock-indicator/">
+    <key name="clock-style" enum="org.gnome.shell.extensions.analog-clock-indicator.clock-style">
+      <default>"ticks"</default>
+      <summary>Clock face style</summary>
+      <description>Whether the popup clock face shows plain hour ticks or numbered hours (1-12).</description>
+    </key>
+  </schema>
+</schemalist>
