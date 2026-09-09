@@ -52,18 +52,26 @@ glib-compile-schemas "$DEST/schemas/"
 ### After installing (either option)
 
 1. **Log out and back in** (on Wayland this is required for GNOME Shell
-   to pick up a newly installed extension; a full reboot also works
+   to discover a newly installed extension; a full reboot also works
    since it starts a fresh session).
-2. Enable it:
-   ```bash
-   gnome-extensions enable analog-clock-indicator@daryl.local
-   ```
-3. Confirm it's active:
-   ```bash
-   gnome-extensions info analog-clock-indicator@daryl.local
-   # Enabled: Yes
-   # State: ACTIVE
-   ```
+2. Open the **Extensions** app (search for "Extensions" in Activities —
+   it's pre-installed on most GNOME setups; if it's missing, install the
+   `gnome-extensions-app` package for your distro).
+3. Find **Analog Clock Indicator** in the list and flip its switch on.
+
+That's it — the clock icon should appear in the top status bar right
+away. If the extension doesn't show up in the list at all, you likely
+skipped step 1 (Wayland won't show it without a fresh session).
+
+<details>
+<summary>Prefer the command line?</summary>
+
+```bash
+gnome-extensions enable analog-clock-indicator@daryl.local
+gnome-extensions info analog-clock-indicator@daryl.local
+# Enabled: Yes
+# State: ACTIVE
+```
 
 If `State` shows `ERROR` instead, check the logs:
 
@@ -71,17 +79,22 @@ If `State` shows `ERROR` instead, check the logs:
 journalctl --user -b 0 -o cat /usr/bin/gnome-shell | grep -i analog-clock-indicator
 ```
 
+</details>
+
 ## Choosing a clock face
 
-Open the extension's preferences and pick **Ticks** or **Numbers** from
-the Style dropdown:
+In the **Extensions** app, click the settings (gear) icon next to
+Analog Clock Indicator and pick **Ticks** or **Numbers** from the Style
+dropdown. The change applies immediately — no restart needed.
+
+<details>
+<summary>Prefer the command line?</summary>
 
 ```bash
 gnome-extensions prefs analog-clock-indicator@daryl.local
 ```
 
-(or find it in the GNOME **Extensions** app under this extension's
-settings icon). The change applies immediately — no restart needed.
+</details>
 
 ## Updating
 
@@ -101,10 +114,18 @@ glib-compile-schemas "$DEST/schemas/"
 
 ## Uninstalling
 
+In the **Extensions** app, click Analog Clock Indicator's settings
+(gear) icon and choose **Remove**, which deletes it from disk too.
+
+<details>
+<summary>Prefer the command line?</summary>
+
 ```bash
 gnome-extensions disable analog-clock-indicator@daryl.local
 rm -rf ~/.local/share/gnome-shell/extensions/analog-clock-indicator@daryl.local
 ```
+
+</details>
 
 ## License
 

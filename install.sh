@@ -40,5 +40,5 @@ echo "Installed to: $DEST_DIR"
 echo
 echo "Next steps:"
 echo "  1. Log out and back in (Wayland requires a fresh session to load new extensions)."
-echo "  2. gnome-extensions enable $UUID"
-echo "  3. gnome-extensions info $UUID    # confirm Enabled: Yes / State: ACTIVE"
+echo "  2. Open the Extensions app and switch on 'Analog Clock Indicator'."
+echo "     (or from a terminal: gnome-extensions enable $UUID)"
