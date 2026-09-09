@@ -97,6 +97,10 @@ Analog Clock Indicator. From there you can:
   extra column in GNOME's built-in date/time popup, next to the calendar
   and world clocks (off by default; the extension doesn't touch that
   built-in popup unless you turn this on).
+- Adjust **Size** — the diameter (in pixels) of the clock face embedded
+  in the date & time menu, from 80 to 240px.
+- Adjust **Position** — whether that embedded clock sits before or
+  after the calendar column.
 
 Both placements can be on, off, or either one alone. All changes apply
 immediately — no restart needed.

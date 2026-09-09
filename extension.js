@@ -10,7 +10,6 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const INDICATOR_CLOCK_SIZE = 180;
-const EMBEDDED_CLOCK_SIZE = 160;
 
 function _drawHand(cr, cx, cy, angle, length, width, r, g, b, a) {
     const x = cx + length * Math.sin(angle);
@@ -136,6 +135,11 @@ class LiveClockFace {
         });
     }
 
+    setSize(size) {
+        this.actor.set_size(size, size);
+        this.actor.queue_repaint();
+    }
+
     setActive(active) {
         if (active) {
             this.actor.queue_repaint();
@@ -184,7 +188,7 @@ class AnalogClockIndicator extends PanelMenu.Button {
         menuItem.add_child(this._clockFace.actor);
         this.menu.addMenuItem(menuItem);
 
-        this.menu.connect('open-state-changed', (menu, isOpen) => {
+        this.menu.connect('open-state-changed', (_menu, isOpen) => {
             this._clockFace.setActive(isOpen);
         });
     }
@@ -203,9 +207,14 @@ class DateMenuEmbed {
     constructor(settings) {
         this._settings = settings;
         this._container = null;
+        this._clockFace = null;
         this._openStateId = null;
 
         this._settingsChangedId = settings.connect('changed::embed-in-date-menu', () => this._sync());
+        this._sizeChangedId = settings.connect('changed::embed-clock-size', () => {
+            this._clockFace?.setSize(this._settings.get_int('embed-clock-size'));
+        });
+        this._positionChangedId = settings.connect('changed::embed-clock-position', () => this._applyPosition());
         this._sync();
     }
 
@@ -233,22 +242,41 @@ class DateMenuEmbed {
             return;
         }
 
-        const clockFace = new LiveClockFace(this._settings, EMBEDDED_CLOCK_SIZE);
+        const size = this._settings.get_int('embed-clock-size');
+        this._clockFace = new LiveClockFace(this._settings, size);
 
         this._container = new St.BoxLayout({
             vertical: true,
             y_align: Clutter.ActorAlign.CENTER,
             style: 'margin: 0 10px;',
         });
-        this._container.add_child(clockFace.actor);
-        calendarArea.add_child(this._container);
+        this._container.add_child(this._clockFace.actor);
+        this._applyPosition();
 
         const dateMenu = Main.panel.statusArea.dateMenu;
-        this._openStateId = dateMenu.menu.connect('open-state-changed', (menu, isOpen) => {
-            clockFace.setActive(isOpen);
+        this._openStateId = dateMenu.menu.connect('open-state-changed', (_menu, isOpen) => {
+            this._clockFace.setActive(isOpen);
         });
         if (dateMenu.menu.isOpen)
-            clockFace.setActive(true);
+            this._clockFace.setActive(true);
+    }
+
+    // Places (or re-places) the container at the start or end of the
+    // calendar area's row, per the embed-clock-position setting.
+    _applyPosition() {
+        if (!this._container)
+            return;
+        const calendarArea = this._findCalendarArea();
+        if (!calendarArea)
+            return;
+
+        if (this._container.get_parent() === calendarArea)
+            calendarArea.remove_child(this._container);
+
+        if (this._settings.get_string('embed-clock-position') === 'start')
+            calendarArea.insert_child_at_index(this._container, 0);
+        else
+            calendarArea.add_child(this._container);
     }
 
     _remove() {
@@ -260,6 +288,7 @@ class DateMenuEmbed {
         // which stops its timer and disconnects its settings signal.
         this._container?.destroy();
         this._container = null;
+        this._clockFace = null;
     }
 
     destroy() {
@@ -267,6 +296,14 @@ class DateMenuEmbed {
         if (this._settingsChangedId) {
             this._settings.disconnect(this._settingsChangedId);
             this._settingsChangedId = null;
+        }
+        if (this._sizeChangedId) {
+            this._settings.disconnect(this._sizeChangedId);
+            this._sizeChangedId = null;
+        }
+        if (this._positionChangedId) {
+            this._settings.disconnect(this._positionChangedId);
+            this._positionChangedId = null;
         }
     }
 }

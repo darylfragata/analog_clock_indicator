@@ -5,6 +5,11 @@
     <value nick="numbers" value="1"/>
   </enum>
 
+  <enum id="org.gnome.shell.extensions.analog-clock-indicator.embed-clock-position">
+    <value nick="start" value="0"/>
+    <value nick="end" value="1"/>
+  </enum>
+
   <schema id="org.gnome.shell.extensions.analog-clock-indicator" path="/org/gnome/shell/extensions/analog-clock-indicator/">
     <key name="clock-style" enum="org.gnome.shell.extensions.analog-clock-indicator.clock-style">
       <default>"ticks"</default>
@@ -20,6 +25,17 @@
       <default>false</default>
       <summary>Show inside the date &amp; time menu</summary>
       <description>Whether to add the analog clock as an extra column inside GNOME's built-in date and time popup.</description>
+    </key>
+    <key name="embed-clock-size" type="i">
+      <range min="80" max="240"/>
+      <default>160</default>
+      <summary>Size of the embedded clock face</summary>
+      <description>Diameter in pixels of the analog clock face shown inside GNOME's built-in date &amp; time menu.</description>
+    </key>
+    <key name="embed-clock-position" enum="org.gnome.shell.extensions.analog-clock-indicator.embed-clock-position">
+      <default>"end"</default>
+      <summary>Position of the embedded clock within the date &amp; time menu</summary>
+      <description>Whether the embedded analog clock appears before (start) or after (end) the calendar column in GNOME's built-in date &amp; time popup.</description>
     </key>
   </schema>
 </schemalist>

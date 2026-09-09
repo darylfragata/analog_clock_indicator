@@ -1,5 +1,6 @@
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
+import GObject from 'gi://GObject';
 import Gtk from 'gi://Gtk';
 
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
@@ -49,6 +50,34 @@ export default class AnalogClockPreferences extends ExtensionPreferences {
         });
         settings.bind('embed-in-date-menu', embedRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         placementGroup.add(embedRow);
+
+        const embedSizeRow = new Adw.SpinRow({
+            title: 'Size',
+            subtitle: 'Diameter of the embedded clock face, in pixels',
+            adjustment: new Gtk.Adjustment({
+                lower: 80,
+                upper: 240,
+                step_increment: 10,
+                page_increment: 20,
+            }),
+        });
+        settings.bind('embed-clock-size', embedSizeRow, 'value', Gio.SettingsBindFlags.DEFAULT);
+        placementGroup.add(embedSizeRow);
+
+        const embedPositionRow = new Adw.ComboRow({
+            title: 'Position',
+            subtitle: 'Where the clock sits relative to the calendar column',
+            model: Gtk.StringList.new(['Before the calendar (start)', 'After the calendar (end)']),
+        });
+        const positions = ['start', 'end'];
+        embedPositionRow.selected = positions.indexOf(settings.get_string('embed-clock-position'));
+        embedPositionRow.connect('notify::selected', () => {
+            settings.set_string('embed-clock-position', positions[embedPositionRow.selected]);
+        });
+        placementGroup.add(embedPositionRow);
+
+        embedRow.bind_property('active', embedSizeRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
+        embedRow.bind_property('active', embedPositionRow, 'sensitive', GObject.BindingFlags.SYNC_CREATE);
 
         window.add(page);
     }
