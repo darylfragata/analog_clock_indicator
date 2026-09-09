@@ -94,8 +94,8 @@ class AnalogClockIndicator extends PanelMenu.Button {
             const angle = (hour / 12) * 2 * Math.PI;
             const label = String(hour);
             const extents = cr.textExtents(label);
-            const x = cx + numberRadius * Math.sin(angle) - extents.width / 2 - extents.x_bearing;
-            const y = cy - numberRadius * Math.cos(angle) - extents.height / 2 - extents.y_bearing;
+            const x = cx + numberRadius * Math.sin(angle) - extents.width / 2 - extents.xBearing;
+            const y = cy - numberRadius * Math.cos(angle) - extents.height / 2 - extents.yBearing;
             cr.moveTo(x, y);
             cr.showText(label);
         }
