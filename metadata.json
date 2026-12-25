@@ -2,7 +2,7 @@
   "uuid": "analog-clock-indicator@daryl.local",
   "name": "Analog Clock Indicator",
   "description": "Adds a small clock icon to the status area, separate from your normal clock. Click it to pop open a live analog clock face, with a choice of a plain tick-mark face or a numbered face.",
-  "shell-version": ["45", "46", "47", "48", "49", "50"],
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "settings-schema": "org.gnome.shell.extensions.analog-clock-indicator",
   "url": "https://github.com/darylfragata/analog_clock_indicator"
 }
