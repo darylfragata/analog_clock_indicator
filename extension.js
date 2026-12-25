@@ -246,7 +246,6 @@ class DateMenuEmbed {
         this._clockFace = new LiveClockFace(this._settings, size);
 
         this._container = new St.BoxLayout({
-            vertical: true,
             y_align: Clutter.ActorAlign.CENTER,
             style: 'margin: 0 10px;',
         });

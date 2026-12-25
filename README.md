@@ -19,7 +19,7 @@ The clock updates once per second while the popup is open, and is idle
 
 ## Requirements
 
-- GNOME Shell 45–50 (uses the modern ESM extension API)
+- GNOME Shell 45–51 (uses the modern ESM extension API)
 - No sudo, no system packages — this installs entirely within your
   home directory as a per-user extension
 
